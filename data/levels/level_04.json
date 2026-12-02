@@ -1,0 +1,131 @@
+{
+  "id": 4,
+  "name": "齐心协力",
+  "briefing": "用我方建筑的范围覆盖民兵，让他们加入防守。失去守望时，民兵会停止攻击。",
+  "grid_size": [
+    64,
+    64
+  ],
+  "cell_size": 32,
+  "max_hp": 12,
+  "initial_gold": 80,
+  "camera_bounds": [
+    18,
+    14,
+    63,
+    50
+  ],
+  "camera_start": [
+    53,
+    35
+  ],
+  "camera_zoom": 1.1,
+  "routes": {
+    "route_1": {
+      "code": "444444444444444444444444333333333333334444444444440",
+      "start": [
+        20,
+        22
+      ],
+      "end": [
+        56,
+        36
+      ],
+      "length": 50
+    },
+    "route_2": {
+      "code": "22222222222211111111114444440",
+      "start": [
+        62,
+        46
+      ],
+      "end": [
+        56,
+        36
+      ],
+      "length": 28
+    }
+  },
+  "spawns": {
+    "S1": "route_1",
+    "S2": "route_2"
+  },
+  "waves": [
+    {
+      "enemies": [
+        {
+          "id": "bandit",
+          "count": 8,
+          "interval": 0.8
+        }
+      ],
+      "spawn": "S1",
+      "start_time": 5,
+      "reward_gold": 70
+    },
+    {
+      "enemies": [
+        {
+          "id": "raider",
+          "count": 8,
+          "interval": 0.75
+        }
+      ],
+      "spawn": "S2",
+      "start_time": 5,
+      "reward_gold": 90
+    },
+    {
+      "enemies": [
+        {
+          "id": "raider_armored",
+          "count": 5,
+          "interval": 1.1
+        },
+        {
+          "id": "raider_samurai",
+          "count": 5,
+          "interval": 0.9,
+          "delay": 1.0
+        }
+      ],
+      "spawn": "S1",
+      "start_time": 6,
+      "reward_gold": 130
+    },
+    {
+      "enemies": [
+        {
+          "id": "armored_samurai",
+          "count": 6,
+          "interval": 1.0
+        },
+        {
+          "id": "raider_armored",
+          "count": 4,
+          "interval": 1.1,
+          "delay": 2.0
+        }
+      ],
+      "spawn": "S2",
+      "start_time": 6,
+      "reward_gold": 170
+    }
+  ],
+  "sites": [
+    {
+      "id": "archer",
+      "cell": [
+        43,
+        36
+      ]
+    },
+    {
+      "id": "musket",
+      "cell": [
+        55,
+        44
+      ]
+    }
+  ]
+}

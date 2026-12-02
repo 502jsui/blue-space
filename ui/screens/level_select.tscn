@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://d3gryckm7xwo6"]
+
+[ext_resource type="Theme" path="res://ui/themes/operations_theme.tres" id="1_o583w"]
+[ext_resource type="Script" path="res://ui/scripts/level_select.gd" id="2_s1i6o"]
+
+[node name="LevelSelect" type="Control" unique_id=2071310422]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_o583w")
+script = ExtResource("2_s1i6o")
+
+[node name="Background" type="ColorRect" parent="." unique_id=499474608]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.054, 0.078, 0.10, 1)
+
+[node name="BackdropArt" type="TextureRect" parent="Background" unique_id=377202606]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Frame" type="PanelContainer" parent="Background" unique_id=1749211446]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Shell" type="HBoxContainer" parent="Background/Frame" unique_id=1951217467]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Sidebar" type="PanelContainer" parent="Background/Frame/Shell" unique_id=2065171384]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+
+[node name="SidebarColumn" type="VBoxContainer" parent="Background/Frame/Shell/Sidebar" unique_id=1613993381]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="SidebarTag" type="Label" parent="Background/Frame/Shell/Sidebar/SidebarColumn" unique_id=1872300108]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.71, 0.80, 0.87, 1)
+theme_override_font_sizes/font_size = 14
+text = "作战选区"
+
+[node name="SidebarTitle" type="Label" parent="Background/Frame/Shell/Sidebar/SidebarColumn" unique_id=712652973]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "关卡档案"
+
+[node name="BackButton" type="Button" parent="Background/Frame/Shell/Sidebar/SidebarColumn" unique_id=434500278]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 66)
+layout_mode = 2
+text = "退出"
+
+[node name="SettingsButton" type="Button" parent="Background/Frame/Shell/Sidebar/SidebarColumn" unique_id=963556222]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 66)
+layout_mode = 2
+text = "设置"
+
+[node name="SidebarSpacer" type="Control" parent="Background/Frame/Shell/Sidebar/SidebarColumn" unique_id=1104941404]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SidebarNote" type="Label" parent="Background/Frame/Shell/Sidebar/SidebarColumn" unique_id=1526499211]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.71, 0.80, 0.87, 1)
+theme_override_font_sizes/font_size = 15
+text = "守住蓝门，解锁下一处防线。"
+autowrap_mode = 2
+
+[node name="LevelArea" type="PanelContainer" parent="Background/Frame/Shell" unique_id=1908121956]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="LevelLayout" type="VBoxContainer" parent="Background/Frame/Shell/LevelArea" unique_id=880520920]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="LevelsEyebrow" type="Label" parent="Background/Frame/Shell/LevelArea/LevelLayout" unique_id=1895087321]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.71, 0.80, 0.87, 1)
+theme_override_font_sizes/font_size = 14
+text = "永昌堡防线"
+
+[node name="LevelsTitle" type="Label" parent="Background/Frame/Shell/LevelArea/LevelLayout" unique_id=2094753780]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "选择关卡"
+
+[node name="LevelsDescription" type="Label" parent="Background/Frame/Shell/LevelArea/LevelLayout" unique_id=1288079479]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.71, 0.80, 0.87, 1)
+theme_override_font_sizes/font_size = 17
+text = "选择一处防线开始布防。"
+
+[node name="LevelGrid" type="GridContainer" parent="Background/Frame/Shell/LevelArea/LevelLayout" unique_id=2146160646]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 18
+columns = 2
+
+[node name="Level1" type="Button" parent="Background/Frame/Shell/LevelArea/LevelLayout/LevelGrid" unique_id=1128493870]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 220)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 25
+text = "关卡 1"
+
+[node name="Level2" type="Button" parent="Background/Frame/Shell/LevelArea/LevelLayout/LevelGrid" unique_id=436267254]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 220)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 25
+text = "关卡 2"
+
+[node name="Level3" type="Button" parent="Background/Frame/Shell/LevelArea/LevelLayout/LevelGrid" unique_id=1744406005]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 220)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 25
+text = "关卡 3"
+
+[node name="Level4" type="Button" parent="Background/Frame/Shell/LevelArea/LevelLayout/LevelGrid" unique_id=1376868272]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 220)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 25
+text = "关卡 4"

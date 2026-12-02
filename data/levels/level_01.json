@@ -1,0 +1,125 @@
+{
+  "id": 1,
+  "name": "大敌当前",
+  "grid_size": [
+    64,
+    64
+  ],
+  "cell_size": 32,
+  "max_hp": 12,
+  "initial_gold": 20,
+  "opening_text": "*",
+  "camera_bounds": [
+    13,
+    13,
+    47,
+    40
+  ],
+  "camera_start": [
+    29,
+    26
+  ],
+  "camera_zoom": 1.1,
+  "routes": {
+    "route_1": {
+      "code": "14444444444444411111111111222333222222222220",
+      "start": [
+        22,
+        33
+      ],
+      "end": [
+        22,
+        24
+      ],
+      "length": 43
+    }
+  },
+  "spawns": {
+    "S1": "route_1"
+  },
+  "waves": [
+    {
+      "reward_gold": 80,
+      "event_text": "*",
+      "sections": [
+        {
+          "start_time": 25,
+          "duration_base": 6,
+          "duration_grace": 84,
+          "enemies": [
+            {
+              "id": 1001,
+              "count": 5,
+              "interval": 1.2,
+              "spawn": "S1",
+              "route": "route_1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reward_gold": 80,
+      "event_text": "*",
+      "reward_towers": [
+        2001,
+        1001
+      ],
+      "sections": [
+        {
+          "start_time": 20,
+          "duration_base": 6,
+          "duration_grace": 84,
+          "enemies": [
+            {
+              "id": 1003,
+              "count": 4,
+              "interval": 1.5,
+              "spawn": "S1",
+              "route": "route_1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reward_gold": 0,
+      "sections": [
+        {
+          "start_time": 24,
+          "duration_base": 10,
+          "duration_grace": 0,
+          "enemies": [
+            {
+              "id": 1001,
+              "count": 5,
+              "interval": 1,
+              "spawn": "S1",
+              "route": "route_1"
+            }
+          ]
+        },
+        {
+          "start_time": 1,
+          "duration_base": 5,
+          "duration_grace": 0,
+          "enemies": [
+            {
+              "id": 1003,
+              "count": 4,
+              "interval": 1.2,
+              "spawn": "S1",
+              "route": "route_1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sites": [],
+  "initial_towers": [
+    2001,
+    1001
+  ],
+  "briefing": "把侦察兵部署到地标，揭开裸地，再让弓箭手拦截敌人。第二波结束后会获得增援。"
+}

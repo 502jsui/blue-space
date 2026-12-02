@@ -1,0 +1,105 @@
+{
+  "id": 2,
+  "name": "保卫山河",
+  "briefing": "侦察到金矿后，金矿每隔一段时间产金。每波开始时增加可产金次数。",
+  "grid_size": [
+    64,
+    64
+  ],
+  "cell_size": 32,
+  "max_hp": 12,
+  "initial_gold": 40,
+  "camera_bounds": [
+    27,
+    16,
+    61,
+    48
+  ],
+  "camera_start": [
+    53,
+    33
+  ],
+  "camera_zoom": 1.0,
+  "routes": {
+    "route_1": {
+      "code": "3333333333222222221111114444444444444444440",
+      "start": [
+        46,
+        30
+      ],
+      "end": [
+        56,
+        34
+      ],
+      "length": 42
+    }
+  },
+  "spawns": {
+    "S1": "route_1"
+  },
+  "waves": [
+    {
+      "enemies": [
+        {
+          "id": "samurai",
+          "count": 4,
+          "interval": 1.1
+        }
+      ],
+      "spawn": "S1",
+      "start_time": 5,
+      "reward_gold": 60
+    },
+    {
+      "enemies": [
+        {
+          "id": "raider",
+          "count": 6,
+          "interval": 0.8
+        },
+        {
+          "id": "samurai",
+          "count": 3,
+          "interval": 1.1,
+          "delay": 1.5
+        }
+      ],
+      "spawn": "S1",
+      "start_time": 5,
+      "reward_gold": 80
+    },
+    {
+      "enemies": [
+        {
+          "id": "armored_samurai",
+          "count": 2,
+          "interval": 1.5
+        },
+        {
+          "id": "armored_bandit",
+          "count": 2,
+          "interval": 1.5,
+          "delay": 3.0
+        },
+        {
+          "id": "raider",
+          "count": 5,
+          "interval": 0.8,
+          "delay": 1.0
+        }
+      ],
+      "spawn": "S1",
+      "start_time": 6,
+      "reward_gold": 100
+    }
+  ],
+  "sites": [
+    {
+      "id": "mine",
+      "cell": [
+        44,
+        36
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+/output/
+/.agents/
+/addons/.godot_ai_update/
+/addons/godot_ai/

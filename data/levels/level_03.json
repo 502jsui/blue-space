@@ -1,0 +1,131 @@
+{
+  "id": 3,
+  "name": "患难与共",
+  "briefing": "让村民的房子保持可见，可为全体我方攻击塔提供攻击加成。多座房屋的加成可叠加。",
+  "grid_size": [
+    64,
+    64
+  ],
+  "cell_size": 32,
+  "max_hp": 12,
+  "initial_gold": 60,
+  "camera_bounds": [
+    26,
+    16,
+    61,
+    49
+  ],
+  "camera_start": [
+    53,
+    35
+  ],
+  "camera_zoom": 1.0,
+  "routes": {
+    "route_1": {
+      "code": "444444443333333333444444444444440",
+      "start": [
+        34,
+        26
+      ],
+      "end": [
+        56,
+        36
+      ],
+      "length": 32
+    },
+    "route_2": {
+      "code": "4444444411111111444444444444440",
+      "start": [
+        34,
+        44
+      ],
+      "end": [
+        56,
+        36
+      ],
+      "length": 30
+    }
+  },
+  "spawns": {
+    "S1": "route_1",
+    "S2": "route_2"
+  },
+  "waves": [
+    {
+      "enemies": [
+        {
+          "id": "bandit",
+          "count": 6,
+          "interval": 0.9
+        }
+      ],
+      "spawn": "S1",
+      "start_time": 5,
+      "reward_gold": 60
+    },
+    {
+      "enemies": [
+        {
+          "id": "raider",
+          "count": 5,
+          "interval": 0.8
+        },
+        {
+          "id": "armored_raider",
+          "count": 2,
+          "interval": 0.8,
+          "delay": 4.0
+        }
+      ],
+      "spawn": "S2",
+      "start_time": 5,
+      "reward_gold": 80
+    },
+    {
+      "enemies": [
+        {
+          "id": "raider_samurai",
+          "count": 5,
+          "interval": 1.0
+        },
+        {
+          "id": "samurai",
+          "count": 4,
+          "interval": 1.0,
+          "delay": 1.5
+        }
+      ],
+      "spawn": "S1",
+      "start_time": 6,
+      "reward_gold": 100
+    },
+    {
+      "enemies": [
+        {
+          "id": "armored_samurai",
+          "count": 4,
+          "interval": 1.2
+        }
+      ],
+      "spawn": "S2",
+      "start_time": 6,
+      "reward_gold": 120
+    }
+  ],
+  "sites": [
+    {
+      "id": "house",
+      "cell": [
+        44,
+        32
+      ]
+    },
+    {
+      "id": "house",
+      "cell": [
+        52,
+        38
+      ]
+    }
+  ]
+}

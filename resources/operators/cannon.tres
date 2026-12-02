@@ -1,0 +1,41 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://resources/texture/W.png" id="1_w"]
+
+[sub_resource type="AtlasTexture" id="IdleA"]
+atlas = ExtResource("1_w")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="IdleB"]
+atlas = ExtResource("1_w")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AttackA"]
+atlas = ExtResource("1_w")
+region = Rect2(0, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AttackB"]
+atlas = ExtResource("1_w")
+region = Rect2(32, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AttackC"]
+atlas = ExtResource("1_w")
+region = Rect2(64, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AttackD"]
+atlas = ExtResource("1_w")
+region = Rect2(96, 128, 32, 32)
+
+[resource]
+resource_name = "W"
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("IdleA")}, {"duration": 1.0, "texture": SubResource("IdleB")}],
+"loop": true,
+"name": &"idle",
+"speed": 3.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("AttackA")}, {"duration": 1.0, "texture": SubResource("AttackB")}, {"duration": 1.0, "texture": SubResource("AttackC")}, {"duration": 1.0, "texture": SubResource("AttackD")}],
+"loop": true,
+"name": &"attack",
+"speed": 10.0
+}]

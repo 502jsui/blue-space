@@ -1,0 +1,74 @@
+[
+  {
+    "id": "bandit",
+    "name": "流寇",
+    "hp": 180,
+    "speed": 0.5,
+    "armor": 5,
+    "home_damage": 1,
+    "design_id": 1001
+  },
+  {
+    "id": "armored_bandit",
+    "name": "披甲贼寇",
+    "hp": 180,
+    "speed": 0.4,
+    "armor": 20,
+    "home_damage": 1,
+    "design_id": 1002
+  },
+  {
+    "id": "samurai",
+    "name": "武士",
+    "hp": 240,
+    "speed": 0.5,
+    "armor": 5,
+    "home_damage": 2,
+    "design_id": 1003
+  },
+  {
+    "id": "armored_samurai",
+    "name": "披甲武士",
+    "hp": 240,
+    "speed": 0.4,
+    "armor": 20,
+    "home_damage": 2,
+    "design_id": 1004
+  },
+  {
+    "id": "raider",
+    "name": "掠夺者",
+    "hp": 150,
+    "speed": 0.8,
+    "armor": 5,
+    "home_damage": 1,
+    "design_id": 1005
+  },
+  {
+    "id": "armored_raider",
+    "name": "披甲掠夺者",
+    "hp": 150,
+    "speed": 0.6,
+    "armor": 20,
+    "home_damage": 1,
+    "design_id": 1006
+  },
+  {
+    "id": "raider_samurai",
+    "name": "掠夺武士",
+    "hp": 200,
+    "speed": 0.8,
+    "armor": 5,
+    "home_damage": 1,
+    "design_id": 1007
+  },
+  {
+    "id": "raider_armored",
+    "name": "掠夺披甲武士",
+    "hp": 200,
+    "speed": 0.6,
+    "armor": 20,
+    "home_damage": 2,
+    "design_id": 1008
+  }
+]

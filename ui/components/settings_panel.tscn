@@ -1,0 +1,168 @@
+[gd_scene format=3 uid="uid://dvvlrp3vt6m1l"]
+
+[ext_resource type="Theme" path="res://ui/themes/operations_theme.tres" id="1_0aoq7"]
+[ext_resource type="Script" path="res://ui/scripts/settings_panel.gd" id="2_6g2w3"]
+
+[node name="SettingsPanel" type="Control" unique_id=881971564]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_0aoq7")
+script = ExtResource("2_6g2w3")
+
+[node name="DimBackground" type="ColorRect" parent="." unique_id=1205539230]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.043137256, 0.07450981, 0.13725491, 0.8)
+
+[node name="Center" type="CenterContainer" parent="DimBackground" unique_id=985549560]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="SettingsCard" type="PanelContainer" parent="DimBackground/Center" unique_id=30995208]
+custom_minimum_size = Vector2(820, 540)
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="DimBackground/Center/SettingsCard" unique_id=1675197949]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Eyebrow" type="Label" parent="DimBackground/Center/SettingsCard/Content" unique_id=1130190074]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.71, 0.80, 0.87, 1)
+theme_override_font_sizes/font_size = 14
+text = "作战终端"
+
+[node name="SettingsTitle" type="Label" parent="DimBackground/Center/SettingsCard/Content" unique_id=693122498]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "设置"
+
+[node name="SettingsDescription" type="Label" parent="DimBackground/Center/SettingsCard/Content" unique_id=519038606]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.71, 0.80, 0.87, 1)
+theme_override_font_sizes/font_size = 18
+text = "调整显示与声音。设置会立即生效并自动保存。"
+
+[node name="Rule" type="HSeparator" parent="DimBackground/Center/SettingsCard/Content" unique_id=407817652]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+
+[node name="VolumeRow" type="HBoxContainer" parent="DimBackground/Center/SettingsCard/Content" unique_id=1928467194]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="VolumeLabel" type="Label" parent="DimBackground/Center/SettingsCard/Content/VolumeRow" unique_id=390949738]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "主音量"
+
+[node name="VolumeSlider" type="HSlider" parent="DimBackground/Center/SettingsCard/Content/VolumeRow" unique_id=592278037]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="VolumeValue" type="Label" parent="DimBackground/Center/SettingsCard/Content/VolumeRow" unique_id=1652811583]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(74, 0)
+layout_mode = 2
+text = "85%"
+horizontal_alignment = 2
+
+[node name="MusicRow" type="HBoxContainer" parent="DimBackground/Center/SettingsCard/Content" unique_id=1420259257]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="MusicLabel" type="Label" parent="DimBackground/Center/SettingsCard/Content/MusicRow" unique_id=987980880]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "音乐音量"
+
+[node name="MusicSlider" type="HSlider" parent="DimBackground/Center/SettingsCard/Content/MusicRow" unique_id=669571482]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 65.0
+
+[node name="MusicValue" type="Label" parent="DimBackground/Center/SettingsCard/Content/MusicRow" unique_id=1858656564]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(74, 0)
+layout_mode = 2
+text = "65%"
+horizontal_alignment = 2
+
+[node name="SfxRow" type="HBoxContainer" parent="DimBackground/Center/SettingsCard/Content" unique_id=177251961]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="SfxLabel" type="Label" parent="DimBackground/Center/SettingsCard/Content/SfxRow" unique_id=1974162573]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "音效音量"
+
+[node name="SfxSlider" type="HSlider" parent="DimBackground/Center/SettingsCard/Content/SfxRow" unique_id=322848615]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 80.0
+
+[node name="SfxValue" type="Label" parent="DimBackground/Center/SettingsCard/Content/SfxRow" unique_id=1701430450]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(74, 0)
+layout_mode = 2
+text = "80%"
+horizontal_alignment = 2
+
+[node name="DisplayRow" type="HBoxContainer" parent="DimBackground/Center/SettingsCard/Content" unique_id=318360752]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="DisplayLabel" type="Label" parent="DimBackground/Center/SettingsCard/Content/DisplayRow" unique_id=1566888525]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "显示模式"
+
+[node name="FullscreenToggle" type="CheckButton" parent="DimBackground/Center/SettingsCard/Content/DisplayRow" unique_id=38958078]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "全屏显示"
+
+[node name="Spacer" type="Control" parent="DimBackground/Center/SettingsCard/Content" unique_id=1688518188]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SettingsNote" type="Label" parent="DimBackground/Center/SettingsCard/Content" unique_id=1271524557]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.71, 0.80, 0.87, 1)
+theme_override_font_sizes/font_size = 16
+text = "主音量、音乐音量、音效音量和显示模式会自动保存。"
+horizontal_alignment = 1
+
+[node name="Actions" type="HBoxContainer" parent="DimBackground/Center/SettingsCard/Content" unique_id=1319379368]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ResetButton" type="Button" parent="DimBackground/Center/SettingsCard/Content/Actions" unique_id=840929287]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "恢复默认"
+
+[node name="CloseButton" type="Button" parent="DimBackground/Center/SettingsCard/Content/Actions" unique_id=1504673842]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "返回"
