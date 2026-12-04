@@ -27,6 +27,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 
 [node name="PauseCard" type="PanelContainer" parent="DimBackground/Center" unique_id=1965744883]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(800, 370)
 layout_mode = 2
 theme_type_variation = &"WoodPanel"
@@ -110,9 +111,69 @@ expand_icon = true
 layout_mode = 2
 size_flags_vertical = 3
 
+[node name="HelpButton" type="Button" parent="DimBackground/Center/PauseCard/PauseContent"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(152, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "帮助"
+
 [node name="PauseHint" type="Label" parent="DimBackground/Center/PauseCard/PauseContent" unique_id=745041431]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.86, 0.76, 0.62, 1)
 theme_override_font_sizes/font_size = 15
 text = "ESC 继续游戏"
 horizontal_alignment = 1
+
+[node name="HelpCard" type="PanelContainer" parent="DimBackground/Center"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+theme_type_variation = &"WoodPanel"
+
+[node name="Content" type="VBoxContainer" parent="DimBackground/Center/HelpCard"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Title" type="Label" parent="DimBackground/Center/HelpCard/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "操作说明"
+horizontal_alignment = 1
+
+[node name="Goal" type="Label" parent="DimBackground/Center/HelpCard/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.81, 0.59, 1)
+theme_override_font_sizes/font_size = 18
+text = "守住永昌堡，击退全部敌军波次。"
+horizontal_alignment = 1
+
+[node name="Divider" type="HSeparator" parent="DimBackground/Center/HelpCard/Content"]
+layout_mode = 2
+
+[node name="Deployment" type="Label" parent="DimBackground/Center/HelpCard/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "部署干员\n从左侧建筑栏选人，也可用数字键 1–6。左键点击亮起且空着的裸地或地标，倒计时结束后生效。"
+autowrap_mode = 3
+
+[node name="Defense" type="Label" parent="DimBackground/Center/HelpCard/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "布置防线\n先派侦察兵照亮周围，再让弓箭手等干员守住道路。左键选中已部署的干员，可以升级或回收。波次结算后点击「继续」返回战场。"
+autowrap_mode = 3
+
+[node name="Controls" type="Label" parent="DimBackground/Center/HelpCard/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "地图与按键\nWASD、方向键移动视角，也可按住鼠标中键拖动。\n滚轮缩放，Home 回到永昌堡。右键取消选择，P 暂停。"
+autowrap_mode = 3
+
+[node name="HelpBackButton" type="Button" parent="DimBackground/Center/HelpCard/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(172, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"DispatchButton"
+text = "返回暂停菜单"

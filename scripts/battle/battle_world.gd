@@ -173,8 +173,6 @@ func _update_phase(delta: float) -> void:
 func _begin_wave(index: int) -> void:
 	wave_index = index
 	_begin_section(0)
-	if index > 0:
-		AudioManager.play_music("intermission", true)
 
 
 func _begin_section(index: int) -> void:
@@ -239,6 +237,8 @@ func _end_section() -> void:
 	var timed := bool(_current_section().timed)
 	phase = Phase.FINAL_CLEAR if wave_index + 1 == level.waves.size() else Phase.REWARD
 	reward_remaining = 0.0 if timed else float(GameData.rules.reward_delay)
+	if phase == Phase.REWARD:
+		AudioManager.play_music("intermission", true)
 	gold += gold_reward
 	_grant_towers(grants)
 	_emit_stats()
@@ -920,14 +920,17 @@ func _find_target(tower: Dictionary) -> Dictionary:
 
 func _fire_tower(tower: Dictionary, target: Dictionary) -> void:
 	var data := _tower_stats(tower)
+	var origin := cell_center(tower.cell)
 	tower.attack_started_msec = Time.get_ticks_msec()
-	tower.facing_left = Vector2(target.position).x < cell_center(tower.cell).x
+	tower.facing_left = Vector2(target.position).x < origin.x
 	var splash := int(data.area_damage) == 1
 	var damage := tower_damage(tower)
 	var flight_time := float(data.projectile_time)
 	var kind := str(tower.tower_id)
+	if kind == "cannon":
+		origin += Vector2(-21 if tower.facing_left else 21, -12)
 	shots.append({
-		"from": cell_center(tower.cell),
+		"from": origin,
 		"target_uid": target.uid,
 		"damage": damage,
 		"area_damage": splash,

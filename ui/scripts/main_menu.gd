@@ -22,9 +22,9 @@ func _on_start_pressed() -> void:
 
 
 func _on_settings_pressed() -> void:
-	AudioManager.play_music("selection")
+	AudioManager.play_music("selection", true)
 	var settings_panel := SETTINGS_PANEL_SCENE.instantiate()
 	add_child(settings_panel)
 	if settings_panel.has_signal("closed"):
 		settings_panel.closed.connect(settings_button.grab_focus)
-		settings_panel.closed.connect(func() -> void: AudioManager.play_music("menu"))
+		settings_panel.closed.connect(func() -> void: AudioManager.play_music("menu", true))

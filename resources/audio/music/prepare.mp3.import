@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/prepare.mp3-d679f3b0c2010ca917ba7a6da866ca37.
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

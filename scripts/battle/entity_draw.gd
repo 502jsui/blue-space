@@ -1,8 +1,8 @@
 extends Node2D
 
 const ROSTER := preload("res://scripts/battle/operator_roster.gd")
-const ORDNANCE := preload("res://resources/texture/浮游炮.png")
 const BLAST := preload("res://resources/texture/爆炸特效.png")
+const ENEMY_MOVE_ANIMATION_RATE := 0.65
 const ENEMIES := {
 	"bandit": preload("res://resources/art/fenghuo_units/enemies/bandit.tres"),
 	"armored_bandit": preload("res://resources/art/fenghuo_units/enemies/armored_bandit.tres"),
@@ -106,13 +106,14 @@ func _draw_fortress() -> void:
 
 func _draw_enemies() -> void:
 	var clock := Time.get_ticks_msec()
+	var move_clock := roundi(clock * ENEMY_MOVE_ANIMATION_RATE)
 	for enemy in world.enemies:
 		if not bool(enemy.visible):
 			continue
 		var position := Vector2(enemy.position).round()
 		var frames: SpriteFrames = ENEMIES[enemy.id]
 		var height := 42.0
-		var frame := _loop_frame(frames, &"move", clock + int(enemy.uid) * 67)
+		var frame := _loop_frame(frames, &"move", move_clock + int(enemy.uid) * 67)
 		var texture := frames.get_frame_texture(&"move", frame)
 		if clock - int(enemy.get("hit_started_msec", -1000)) < 90:
 			texture = frames.get_frame_texture(&"hit", 0)
@@ -149,9 +150,10 @@ func _draw_shots() -> void:
 				break
 		var current := Vector2(shot.from).lerp(target, progress)
 		if shot.kind == "cannon":
-			var frame := clampi(floori(progress * 12.0), 0, 11)
-			draw_texture_rect_region(ORDNANCE, Rect2(current - Vector2(11, 11), Vector2(22, 22)),
-				Rect2(frame * 32, 0, 32, 32))
+			var ball := current.round()
+			draw_circle(ball, 4.0, Color("#211d19"))
+			draw_circle(ball, 3.0, Color("#514a40"))
+			draw_rect(Rect2(ball - Vector2(2, 2), Vector2(2, 1)), Color("#b79b73"))
 		elif shot.kind == "musket":
 			if progress < 0.4:
 				draw_line(shot.from, target, Color("#ffcc8c"), 1.5)
