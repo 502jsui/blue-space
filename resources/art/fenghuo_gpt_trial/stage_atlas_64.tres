@@ -1,0 +1,67 @@
+[gd_resource type="TileSet" format=3]
+
+[ext_resource type="Texture2D" path="res://resources/art/fenghuo_gpt_trial/terrain_atlas_64.png" id="1_ground"]
+[ext_resource type="Texture2D" path="res://resources/art/fenghuo_gpt_trial/features_atlas_64.png" id="2_features"]
+
+[sub_resource type="TileSetAtlasSource" id="Terrain"]
+resource_name = "烽火守望地形"
+texture = ExtResource("1_ground")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/custom_data_0 = "grass"
+1:0/0 = 0
+1:0/0/custom_data_0 = "water"
+0:1/0 = 0
+0:1/0/custom_data_0 = "landmark"
+0:1/0/custom_data_1 = true
+0:1/0/custom_data_2 = true
+0:1/0/custom_data_6 = true
+1:1/0 = 0
+1:1/0/custom_data_0 = "road"
+1:1/0/custom_data_3 = true
+2:1/0 = 0
+2:1/0/custom_data_0 = "bare"
+2:1/0/custom_data_1 = true
+0:2/0 = 0
+0:2/0/custom_data_0 = "mountain"
+1:2/0 = 0
+1:2/0/custom_data_0 = "tree"
+2:2/0 = 0
+2:2/0/custom_data_0 = "spawn"
+2:2/0/custom_data_3 = true
+2:2/0/custom_data_4 = true
+2:3/0 = 0
+2:3/0/custom_data_0 = "gate"
+2:3/0/custom_data_2 = true
+2:3/0/custom_data_3 = true
+2:3/0/custom_data_5 = true
+
+[sub_resource type="TileSetAtlasSource" id="Features"]
+resource_name = "城门、旗帜与标记"
+texture = ExtResource("2_features")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+
+[resource]
+tile_size = Vector2i(64, 64)
+custom_data_layer_0/name = "tile_type"
+custom_data_layer_0/type = 4
+custom_data_layer_1/name = "buildable"
+custom_data_layer_1/type = 1
+custom_data_layer_2/name = "no_fog"
+custom_data_layer_2/type = 1
+custom_data_layer_3/name = "is_road"
+custom_data_layer_3/type = 1
+custom_data_layer_4/name = "is_spawn"
+custom_data_layer_4/type = 1
+custom_data_layer_5/name = "is_gate"
+custom_data_layer_5/type = 1
+custom_data_layer_6/name = "is_landmark"
+custom_data_layer_6/type = 1
+sources/0 = SubResource("Terrain")
+sources/1 = SubResource("Features")

@@ -1,7 +1,7 @@
 [
   {
     "id": "fortress",
-    "name": "堡垒",
+    "name": "永昌堡",
     "type": "function",
     "range": 3,
     "damage": 0,
@@ -11,7 +11,7 @@
     "damage_range": 0,
     "upgrade_costs": [],
     "fixed": true,
-    "description": "蓝门是敌人的终点。堡垒提供初始视野，并为附近建筑提供守望。",
+    "description": "永昌堡是敌人的终点，为附近建筑提供初始视野和守望。",
     "splash_damage": 0,
     "design_id": 9001,
     "tiers": []

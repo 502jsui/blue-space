@@ -7,6 +7,10 @@ const UI_THEME := preload("res://ui/themes/operations_theme.tres")
 const ROSTER := preload("res://scripts/battle/operator_roster.gd")
 const PAUSE_SCENE := preload("res://ui/components/pause_menu.tscn")
 const BALANCE_PANEL := preload("res://ui/scripts/balance_panel.gd")
+const PLAY_ICON := preload("res://resources/art/fenghuo_gpt_trial/ui/play.png")
+const EXIT_ICON := preload("res://resources/art/fenghuo_gpt_trial/ui/exit.png")
+const RESTART_ICON := preload("res://resources/art/fenghuo_gpt_trial/ui/restart.png")
+const NEXT_ICON := preload("res://resources/art/fenghuo_gpt_trial/ui/next.png")
 const TILE_INFO := {
 	"grass": ["普通地面", ""],
 	"water": ["水地", ""],
@@ -17,7 +21,7 @@ const TILE_INFO := {
 	"bare": ["裸地", "可用作防御位。"],
 	"landmark": ["地标", "始终可见，可用作防御位。"],
 	"spawn": ["红门", "敌人从这里进入地图。"],
-	"gate": ["蓝门", "敌人抵达这里会扣除蓝门耐久。"],
+	"gate": ["永昌堡", "敌人抵达这里会扣除永昌堡的耐久。"],
 	"mine": ["金矿", ""],
 	"house": ["民居", ""],
 }
@@ -210,7 +214,7 @@ func _build_status_bar() -> void:
 	_add_status_cell(top_row, SIDEBAR_WIDTH).add_child(level_label)
 
 	var durability := _add_status_cell(top_row, 380.0)
-	hp_label = _make_label("蓝门耐久", 16, Color("#b4e5ff"))
+	hp_label = _make_label("永昌堡耐久", 16, Color("#f3dfbb"))
 	durability.add_child(hp_label)
 	completeness_label = _make_label("完整度", 16, Color("#ced8e4"))
 	durability.add_child(completeness_label)
@@ -275,7 +279,7 @@ func _build_deployment_sidebar() -> void:
 	recover_button.disabled = true
 	recover_button.pressed.connect(_on_recover_pressed)
 	column.add_child(recover_button)
-	var help := _make_label("1–6 选干员 · 右键取消\nHome 回蓝门 · P 暂停", 12, Color("#b1c2d0"))
+	var help := _make_label("1–6 选干员 · 右键取消\nHome 回永昌堡 · P 暂停", 12, Color("#b1c2d0"))
 	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(help)
 
@@ -334,16 +338,11 @@ func _set_panel_padding(panel: PanelContainer, horizontal: float, vertical: floa
 
 func _build_toast_panel() -> void:
 	toast_panel = PanelContainer.new()
-	toast_panel.position = Vector2(MAP_RECT.get_center().x - 295.0, 662.0)
-	toast_panel.size = Vector2(590, 42)
+	toast_panel.position = Vector2(MAP_RECT.get_center().x - 295.0, 655.0)
+	toast_panel.size = Vector2(590, 47)
 	toast_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var toast_style := StyleBoxFlat.new()
-	toast_style.bg_color = Color("#10202cf5")
-	toast_style.border_color = Color("#7eb2d3")
-	toast_style.set_border_width_all(1)
-	toast_style.set_corner_radius_all(6)
-	toast_panel.add_theme_stylebox_override("panel", toast_style)
-	var toast_label := _make_label("", 14, Color("#daf2ff"), 560)
+	toast_panel.theme_type_variation = &"BannerPanel"
+	var toast_label := _make_label("", 14, Color("#f4e5cc"))
 	toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	toast_label.name = "ToastLabel"
 	toast_panel.add_child(toast_label)
@@ -375,7 +374,9 @@ func _on_map_gui_input(event: InputEvent) -> void:
 			_last_drag_position = event.position
 			map_hit_area.accept_event()
 		elif event.button_index == MOUSE_BUTTON_LEFT and event.pressed and not world.game_over:
-			var cell := _screen_to_cell(event.position)
+			var world_position := _screen_to_world(event.position)
+			var cell := world.world_to_cell(world_position)
+			world.ripple_water_at(cell, world_position)
 			world.handle_map_click(cell)
 			if world.has_inspected_cell() and world.inspected_cell == cell:
 				_set_intro_expanded(true)
@@ -474,7 +475,8 @@ func _show_battle_event(title: String, text: String) -> void:
 	details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	details.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(details)
-	var continue_button := _make_button("继续", Vector2(150, 48), 16)
+	var continue_button := _make_button("继续", Vector2(150, 48), 16, PLAY_ICON)
+	continue_button.theme_type_variation = &"DispatchButton"
 	continue_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var cancel := InputEventAction.new()
 	cancel.action = "ui_cancel"
@@ -498,7 +500,7 @@ func _close_battle_event() -> void:
 func _on_stats_changed(stats: Dictionary) -> void:
 	if hp_label == null:
 		return
-	hp_label.text = "蓝门耐久 %d/%d" % [stats.hp, stats.max_hp]
+	hp_label.text = "永昌堡耐久 %d/%d" % [stats.hp, stats.max_hp]
 	completeness_label.text = "完整度 %d%%" % roundi(stats.completeness)
 	var wave_tag := str(stats.wave)
 	if int(stats.section) > 0:
@@ -612,7 +614,7 @@ func _update_inventory_ui() -> void:
 			tower_buttons[slot_id] = new_button
 		var button: Button = tower_buttons[slot_id]
 		button.text = "%s #%d\nLv%d · %s" % [data.name, slot_id, state.level, _slot_status(state.status)]
-		button.tooltip_text = "%s · %s\n%s" % [ROSTER.SLOTS[state.tower_id].name, data.name, data.description]
+		button.tooltip_text = "%s\n%s" % [data.name, data.description]
 
 
 func _slot_status(status: int) -> String:
@@ -655,7 +657,7 @@ func _on_game_finished(victory: bool, completeness: float, best: float) -> void:
 		balance_panel.close()
 	_close_battle_event()
 	result_overlay = Control.new()
-	var column := _build_settlement_panel(result_overlay, Vector2(620, 420))
+	var column := _build_settlement_panel(result_overlay, Vector2(620, 348))
 	var title := _make_label(GameData.text("victory") if victory else GameData.text("defeat"), 40, Color("#f1f6fa"), 540)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(title)
@@ -663,7 +665,7 @@ func _on_game_finished(victory: bool, completeness: float, best: float) -> void:
 		var score := _make_label("完整度 %d%%    最高纪录 %d%%" % [roundi(completeness), roundi(best)], 19, Color("#a4d6f5"), 540)
 		score.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		column.add_child(score)
-	var info := _make_label("最后一波已完成。" if victory else "蓝门耐久归零。", 16, Color("#bccedc"), 540)
+	var info := _make_label("最后一波已完成。" if victory else "永昌堡耐久归零。", 16, Color("#bccedc"), 540)
 	info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(info)
 	var spacer := Control.new()
@@ -673,14 +675,15 @@ func _on_game_finished(victory: bool, completeness: float, best: float) -> void:
 	actions.alignment = BoxContainer.ALIGNMENT_CENTER
 	actions.add_theme_constant_override("separation", 10)
 	column.add_child(actions)
-	var exit_button := _make_button("退出", Vector2(150, 48), 16)
+	var exit_button := _make_button("退出", Vector2(150, 48), 16, EXIT_ICON)
 	exit_button.pressed.connect(UIRouter.goto_level_select)
 	actions.add_child(exit_button)
-	var retry_button := _make_button("重来", Vector2(150, 48), 16)
+	var retry_button := _make_button("重来", Vector2(150, 48), 16, RESTART_ICON)
 	retry_button.pressed.connect(UIRouter.restart_current_level)
 	actions.add_child(retry_button)
 	if victory and not GameData.get_level(level_id + 1).is_empty() and ProgressStore.is_unlocked(level_id + 1):
-		var next_button := _make_button("下一关", Vector2(150, 48), 16)
+		var next_button := _make_button("下一关", Vector2(150, 48), 16, NEXT_ICON)
+		next_button.theme_type_variation = &"DispatchButton"
 		next_button.pressed.connect(func() -> void: UIRouter.launch_level(level_id + 1))
 		actions.add_child(next_button)
 	retry_button.grab_focus()
@@ -691,7 +694,7 @@ func _build_settlement_panel(overlay: Control, minimum_size: Vector2) -> VBoxCon
 	overlay.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(overlay)
 	var dim := ColorRect.new()
-	dim.color = Color("#0b1722e0")
+	dim.color = Color("#10100cbd")
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	overlay.add_child(dim)
 	var center := CenterContainer.new()
@@ -699,16 +702,7 @@ func _build_settlement_panel(overlay: Control, minimum_size: Vector2) -> VBoxCon
 	overlay.add_child(center)
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size = minimum_size
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#1b2934")
-	style.border_color = Color("#7595ab")
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(12)
-	style.content_margin_left = 32
-	style.content_margin_right = 32
-	style.content_margin_top = 28
-	style.content_margin_bottom = 28
-	panel.add_theme_stylebox_override("panel", style)
+	panel.theme_type_variation = &"WoodPanel"
 	center.add_child(panel)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 16)
@@ -741,9 +735,11 @@ func _make_label(text: String, font_size: int, color: Color, minimum_width := 0.
 	return label
 
 
-func _make_button(text: String, minimum: Vector2, font_size := 14) -> Button:
+func _make_button(text: String, minimum: Vector2, font_size := 14, icon: Texture2D = null) -> Button:
 	var button := Button.new()
 	button.text = text
 	button.custom_minimum_size = minimum
 	button.add_theme_font_size_override("font_size", font_size)
+	button.icon = icon
+	button.expand_icon = true
 	return button

@@ -6,7 +6,7 @@ var world: BattleWorld
 func _draw() -> void:
 	if world == null:
 		return
-	_draw_blue_gate()
+	_draw_fortress_name()
 	_draw_buildable_cells()
 	_draw_construction_progress()
 	_draw_inspected_cell()
@@ -14,15 +14,14 @@ func _draw() -> void:
 	_draw_hover_preview()
 
 
-func _draw_blue_gate() -> void:
+func _draw_fortress_name() -> void:
 	var center := world.cell_center(world.gate_cell)
-	var border := Rect2(center - Vector2(17, 17), Vector2(34, 34))
-	draw_rect(border.grow(2.0), Color("#54b8f52f"))
-	draw_rect(border, Color("#73bfff"), false, 2.0)
-	var label := Rect2(center + Vector2(-17, -34), Vector2(34, 14))
-	draw_rect(label, Color("#193853"))
-	draw_string(ThemeDB.fallback_font, label.position + Vector2(6, 11), "蓝门",
-		HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#cbecff"))
+	var title := str(GameData.get_tower("fortress").name)
+	var font := ThemeDB.fallback_font
+	var width := font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
+	var baseline := (center + Vector2(-width * 0.5, -44)).round()
+	draw_string_outline(font, baseline, title, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 5, Color("#1b1918"))
+	draw_string(font, baseline, title, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#f0d6a0"))
 
 
 func _draw_buildable_cells() -> void:

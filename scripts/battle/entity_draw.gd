@@ -4,15 +4,22 @@ const ROSTER := preload("res://scripts/battle/operator_roster.gd")
 const ORDNANCE := preload("res://resources/texture/浮游炮.png")
 const BLAST := preload("res://resources/texture/爆炸特效.png")
 const ENEMIES := {
-	"bandit": [preload("res://resources/enemies/bandit_move.png"), preload("res://resources/enemies/bandit_die.png")],
-	"armored_bandit": [preload("res://resources/enemies/armored_bandit_move.png"), preload("res://resources/enemies/armored_bandit_die.png")],
-	"samurai": [preload("res://resources/enemies/samurai_move.png"), preload("res://resources/enemies/samurai_die.png")],
-	"armored_samurai": [preload("res://resources/enemies/armored_samurai_move.png"), preload("res://resources/enemies/armored_samurai_die.png")],
-	"raider": [preload("res://resources/enemies/raider_move.png"), preload("res://resources/enemies/raider_die.png")],
-	"armored_raider": [preload("res://resources/enemies/armored_raider_move.png"), preload("res://resources/enemies/armored_raider_die.png")],
-	"raider_samurai": [preload("res://resources/enemies/raider_samurai_move.png"), preload("res://resources/enemies/raider_samurai_die.png")],
-	"raider_armored": [preload("res://resources/enemies/raider_armored_move.png"), preload("res://resources/enemies/raider_armored_die.png")],
+	"bandit": preload("res://resources/art/fenghuo_units/enemies/bandit.tres"),
+	"armored_bandit": preload("res://resources/art/fenghuo_units/enemies/armored_bandit.tres"),
+	"samurai": preload("res://resources/art/fenghuo_units/enemies/samurai.tres"),
+	"armored_samurai": preload("res://resources/art/fenghuo_units/enemies/armored_samurai.tres"),
+	"raider": preload("res://resources/art/fenghuo_units/enemies/raider.tres"),
+	"armored_raider": preload("res://resources/art/fenghuo_units/enemies/armored_raider.tres"),
+	"raider_samurai": preload("res://resources/art/fenghuo_units/enemies/raider_samurai.tres"),
+	"raider_armored": preload("res://resources/art/fenghuo_units/enemies/raider_armored.tres"),
 }
+const SITES := {
+	"mine": preload("res://resources/art/fenghuo_units/sites/mine.tres"),
+	"house": preload("res://resources/art/fenghuo_units/sites/house.tres"),
+}
+const FORTRESS := preload("res://resources/art/fenghuo_units/sites/fortress.tres")
+const GATE_MARKER := preload("res://resources/art/fenghuo_gpt_trial/tiles/gate_marker_yellow.png")
+const SPAWN_MARKER := preload("res://resources/art/fenghuo_gpt_trial/tiles/spawn_marker_red.png")
 
 var world: BattleWorld
 var militia_only := false
@@ -22,6 +29,10 @@ func _draw() -> void:
 	if world == null:
 		return
 	if militia_only:
+		_draw_fortress()
+		for cell: Vector2i in world.spawn_cells:
+			var center := world.cell_center(cell)
+			draw_texture_rect(SPAWN_MARKER, Rect2(center + Vector2(-9, -32), Vector2(18, 18)), false)
 		_draw_operators()
 		return
 	_draw_neutral_sites()
@@ -42,62 +53,89 @@ func _draw_operators() -> void:
 		var tint: Color = role.accent
 		var foot := center + Vector2(0, 9)
 		draw_rect(Rect2(foot - Vector2(12, 2), Vector2(24, 5)), Color("#111721ba"))
-		var sheet: Texture2D = role.idle
-		var frame := floori(clock * 0.030)
-		if role.has("attack") and tower.has("attack_started_msec"):
-			var attack: Texture2D = role.attack
-			var attack_frame := floori((clock - int(tower.attack_started_msec)) * 0.030)
-			if attack_frame < floori(float(attack.get_width()) / attack.get_height()):
-				sheet = attack
+		var frames: SpriteFrames = role.frames
+		var animation := &"idle"
+		var frame := _loop_frame(frames, animation, clock + int(tower.cell.x) * 71)
+		if frames.has_animation(&"scan"):
+			var scan_frame := _animation_frame(frames, &"scan", clock % 2900)
+			if scan_frame < frames.get_frame_count(&"scan"):
+				animation = &"scan"
+				frame = scan_frame
+		if frames.has_animation(&"attack") and tower.has("attack_started_msec"):
+			var attack_frame := _animation_frame(frames, &"attack", clock - int(tower.attack_started_msec))
+			if attack_frame < frames.get_frame_count(&"attack"):
+				animation = &"attack"
 				frame = attack_frame
 		var color := Color.WHITE
 		var caption := "Lv%d" % int(tower.level)
 		if is_militia:
 			caption = "民兵"
 			tint = Color("#8fdd9c")
-			draw_rect(Rect2(foot - Vector2(12, 2), Vector2(24, 5)), Color("#4aab6b"))
 			if int(tower.get("watch_layers", 0)) == 0:
 				color = Color("#8193a5")
-		_draw_sheet(sheet, frame, foot, 44.0, bool(tower.get("facing_left", false)), color)
+		_draw_frame(frames.get_frame_texture(animation, frame), foot, 47.0,
+			bool(tower.get("facing_left", false)), color)
 		draw_rect(Rect2(center + Vector2(-13, 13), Vector2(26, 11)), Color("#141b23ea"))
 		draw_string(ThemeDB.fallback_font, center + Vector2(-10, 22), caption,
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 9, tint)
 
 
 func _draw_neutral_sites() -> void:
+	var clock := Time.get_ticks_msec()
 	for cell in world.neutral_sites:
 		var center := world.cell_center(cell)
-		var mine: bool = world.neutral_sites[cell].id == "mine"
+		var id := str(world.neutral_sites[cell].id)
+		var mine := id == "mine"
 		var tint := Color("#e9c775") if mine else Color("#b0d4a1")
-		var sign := Rect2(center - Vector2(16, 10), Vector2(32, 20))
+		var frames: SpriteFrames = SITES[id]
+		var frame := _loop_frame(frames, &"idle", clock + cell.x * 79)
+		_draw_frame(frames.get_frame_texture(&"idle", frame), center + Vector2(0, 11), 43.0, false, Color.WHITE)
+		var sign := Rect2(center + Vector2(-14, 12), Vector2(28, 12))
 		draw_rect(sign, Color("#172129"))
 		draw_rect(sign, tint, false, 1.0)
-		draw_string(ThemeDB.fallback_font, center + Vector2(-11, 4), "金矿" if mine else "民居",
-			HORIZONTAL_ALIGNMENT_LEFT, -1, 11, tint)
+		draw_string(ThemeDB.fallback_font, center + Vector2(-10, 22), "金矿" if mine else "民居",
+			HORIZONTAL_ALIGNMENT_LEFT, -1, 10, tint)
+
+
+func _draw_fortress() -> void:
+	var center := world.cell_center(world.fortress_cell)
+	var texture := FORTRESS.get_frame_texture(&"idle", 0)
+	_draw_frame(texture, center + Vector2(0, 12), 47.0, false, Color.WHITE)
+	draw_texture_rect(GATE_MARKER, Rect2(center + Vector2(-9, -39), Vector2(18, 18)), false)
 
 
 func _draw_enemies() -> void:
+	var clock := Time.get_ticks_msec()
 	for enemy in world.enemies:
 		if not bool(enemy.visible):
 			continue
 		var position := Vector2(enemy.position).round()
-		var sheet: Texture2D = ENEMIES[enemy.id][0]
-		var height := float(sheet.get_height()) * 0.72
-		var frame := floori(Time.get_ticks_msec() * 0.030) + int(enemy.uid) * 3
+		var frames: SpriteFrames = ENEMIES[enemy.id]
+		var height := 42.0
+		var frame := _loop_frame(frames, &"move", clock + int(enemy.uid) * 67)
+		var texture := frames.get_frame_texture(&"move", frame)
+		if clock - int(enemy.get("hit_started_msec", -1000)) < 90:
+			texture = frames.get_frame_texture(&"hit", 0)
 		var tint := Color("#b2dcff") if float(enemy.slow_remaining) > 0.0 else Color.WHITE
-		_draw_sheet(sheet, frame, position + Vector2(0, 8), height, bool(enemy.get("facing_left", false)), tint)
+		_draw_frame(texture, position + Vector2(0, 8), height, bool(enemy.get("facing_left", false)), tint)
 		var ratio := clampf(float(enemy.hp) / float(enemy.max_hp), 0.0, 1.0)
 		var bar := position + Vector2(-9, 6.0 - height)
 		draw_rect(Rect2(bar, Vector2(18, 3)), Color("#201a21"))
 		draw_rect(Rect2(bar, Vector2(18 * ratio, 3)), Color("#ef726a"))
 
 
-func _draw_sheet(sheet: Texture2D, frame: int, foot: Vector2, height: float, flipped: bool, tint: Color) -> void:
-	var cell := float(sheet.get_height())
-	var index := posmod(frame, floori(float(sheet.get_width()) / cell))
+func _animation_frame(frames: SpriteFrames, animation: StringName, elapsed_msec: int) -> int:
+	return floori(elapsed_msec * frames.get_animation_speed(animation) / 1000.0)
+
+
+func _loop_frame(frames: SpriteFrames, animation: StringName, elapsed_msec: int) -> int:
+	return posmod(_animation_frame(frames, animation, elapsed_msec), frames.get_frame_count(animation))
+
+
+func _draw_frame(texture: Texture2D, foot: Vector2, height: float, flipped: bool, tint: Color) -> void:
 	draw_set_transform(foot.round(), 0.0, Vector2(-1, 1) if flipped else Vector2.ONE)
-	var rect := Rect2(Vector2(-height * 0.5, -height * 0.95), Vector2.ONE * height)
-	draw_texture_rect_region(sheet, rect, Rect2(index * cell, 0, cell, cell), tint)
+	var rect := Rect2(Vector2(-height * 0.5, -height * 57.0 / 64.0), Vector2.ONE * height)
+	draw_texture_rect(texture, rect, false, tint)
 	draw_set_transform(Vector2.ZERO)
 
 
@@ -138,8 +176,8 @@ func _draw_effects() -> void:
 				draw_string(ThemeDB.fallback_font, effect.position, effect.text, HORIZONTAL_ALIGNMENT_LEFT,
 					-1, 13, Color(1.0, 0.85, 0.58, alpha))
 			"death":
-				var sheet: Texture2D = ENEMIES[effect.id][1]
-				var count := floori(float(sheet.get_width()) / sheet.get_height())
+				var frames: SpriteFrames = ENEMIES[effect.id]
+				var count := frames.get_frame_count(&"die")
 				var index := mini(count - 1, floori((1.0 - alpha) * count))
-				_draw_sheet(sheet, index, Vector2(effect.position) + Vector2(0, 8), sheet.get_height() * 0.72,
-					bool(effect.facing_left), Color(Color.WHITE, alpha))
+				_draw_frame(frames.get_frame_texture(&"die", index), Vector2(effect.position) + Vector2(0, 8),
+					42.0, bool(effect.facing_left), Color(Color.WHITE, minf(1.0, alpha * 4.0)))

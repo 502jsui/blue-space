@@ -2,6 +2,7 @@
 
 [ext_resource type="Theme" path="res://ui/themes/operations_theme.tres" id="1_0aoq7"]
 [ext_resource type="Script" path="res://ui/scripts/settings_panel.gd" id="2_6g2w3"]
+[ext_resource type="Texture2D" path="res://resources/art/fenghuo_gpt_trial/ui/restart.png" id="3_restart"]
 
 [node name="SettingsPanel" type="Control" unique_id=881971564]
 layout_mode = 3
@@ -17,7 +18,7 @@ script = ExtResource("2_6g2w3")
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.043137256, 0.07450981, 0.13725491, 0.8)
+color = Color(0.04, 0.037, 0.032, 0.78)
 
 [node name="Center" type="CenterContainer" parent="DimBackground" unique_id=985549560]
 layout_mode = 0
@@ -25,18 +26,13 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 
 [node name="SettingsCard" type="PanelContainer" parent="DimBackground/Center" unique_id=30995208]
-custom_minimum_size = Vector2(820, 540)
+custom_minimum_size = Vector2(760, 516)
 layout_mode = 2
+theme_type_variation = &"OptionsPanel"
 
 [node name="Content" type="VBoxContainer" parent="DimBackground/Center/SettingsCard" unique_id=1675197949]
 layout_mode = 2
 theme_override_constants/separation = 18
-
-[node name="Eyebrow" type="Label" parent="DimBackground/Center/SettingsCard/Content" unique_id=1130190074]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.71, 0.80, 0.87, 1)
-theme_override_font_sizes/font_size = 14
-text = "作战终端"
 
 [node name="SettingsTitle" type="Label" parent="DimBackground/Center/SettingsCard/Content" unique_id=693122498]
 layout_mode = 2
@@ -45,16 +41,16 @@ text = "设置"
 
 [node name="SettingsDescription" type="Label" parent="DimBackground/Center/SettingsCard/Content" unique_id=519038606]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.71, 0.80, 0.87, 1)
+theme_override_colors/font_color = Color(0.86, 0.76, 0.62, 1)
 theme_override_font_sizes/font_size = 18
-text = "调整显示与声音。设置会立即生效并自动保存。"
+text = "设置会立即生效并自动保存。"
 
 [node name="Rule" type="HSeparator" parent="DimBackground/Center/SettingsCard/Content" unique_id=407817652]
 custom_minimum_size = Vector2(0, 2)
 layout_mode = 2
 
 [node name="VolumeRow" type="HBoxContainer" parent="DimBackground/Center/SettingsCard/Content" unique_id=1928467194]
-custom_minimum_size = Vector2(0, 64)
+custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
 theme_override_constants/separation = 18
 
@@ -77,7 +73,7 @@ text = "85%"
 horizontal_alignment = 2
 
 [node name="MusicRow" type="HBoxContainer" parent="DimBackground/Center/SettingsCard/Content" unique_id=1420259257]
-custom_minimum_size = Vector2(0, 54)
+custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
 theme_override_constants/separation = 18
 
@@ -101,7 +97,7 @@ text = "65%"
 horizontal_alignment = 2
 
 [node name="SfxRow" type="HBoxContainer" parent="DimBackground/Center/SettingsCard/Content" unique_id=177251961]
-custom_minimum_size = Vector2(0, 54)
+custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
 theme_override_constants/separation = 18
 
@@ -125,7 +121,7 @@ text = "80%"
 horizontal_alignment = 2
 
 [node name="DisplayRow" type="HBoxContainer" parent="DimBackground/Center/SettingsCard/Content" unique_id=318360752]
-custom_minimum_size = Vector2(0, 64)
+custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
 theme_override_constants/separation = 18
 
@@ -144,13 +140,6 @@ text = "全屏显示"
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="SettingsNote" type="Label" parent="DimBackground/Center/SettingsCard/Content" unique_id=1271524557]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.71, 0.80, 0.87, 1)
-theme_override_font_sizes/font_size = 16
-text = "主音量、音乐音量、音效音量和显示模式会自动保存。"
-horizontal_alignment = 1
-
 [node name="Actions" type="HBoxContainer" parent="DimBackground/Center/SettingsCard/Content" unique_id=1319379368]
 layout_mode = 2
 theme_override_constants/separation = 14
@@ -160,9 +149,13 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "恢复默认"
+custom_minimum_size = Vector2(0, 44)
+icon = ExtResource("3_restart")
+expand_icon = true
 
 [node name="CloseButton" type="Button" parent="DimBackground/Center/SettingsCard/Content/Actions" unique_id=1504673842]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "返回"
+theme_type_variation = &"DispatchButton"

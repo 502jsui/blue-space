@@ -5,6 +5,7 @@ const MUSIC_FALLBACK := {"intermission": "prepare"}
 var _music: AudioStreamPlayer
 var _effects: AudioStreamPlayer
 var _interface: AudioStreamPlayer
+var _music_positions: Dictionary[String, float] = {}
 
 
 func _ready() -> void:
@@ -15,17 +16,21 @@ func _ready() -> void:
 	apply_volumes()
 
 
-func play_music(id: String) -> void:
+func play_music(id: String, resume_track: bool = false) -> void:
+	if not resume_track:
+		_music_positions.clear()
 	var stream := _find_stream("music", id)
 	if stream == null and MUSIC_FALLBACK.has(id):
 		stream = _find_stream("music", MUSIC_FALLBACK[id])
 	if stream == null or DisplayServer.get_name() == "headless":
 		_music.stop()
 	elif _music.stream != stream or not _music.playing:
+		if resume_track and _music.playing:
+			_music_positions[_music.stream.resource_path] = _music.get_playback_position()
 		if stream is AudioStreamMP3:
 			stream.loop = true
 		_music.stream = stream
-		_music.play()
+		_music.play(_music_positions.get(stream.resource_path, 0.0))
 
 
 func play_sfx(id: String, ui := false) -> void:

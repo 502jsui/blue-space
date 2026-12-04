@@ -85,3 +85,5 @@ func _update_music_label(value: float) -> void:
 
 func _update_sfx_label(value: float) -> void:
 	sfx_value.text = "%d%%" % roundi(value)
+
+

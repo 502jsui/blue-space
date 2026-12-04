@@ -24,7 +24,9 @@ const MAP_SIZE := Vector2i(64, 64)
 const CELL_SIZE := 32
 const MIN_CAMERA_ZOOM := 0.75
 const MAX_CAMERA_ZOOM := 3.0
+const WATER_FOG := Vector2i(1, 0)
 const STAGE_TILES := preload("res://scripts/battle/stage_atlas.gd")
+const WATER_SURFACE := preload("res://scripts/battle/water_surface.gd")
 const ROSTER := preload("res://scripts/battle/operator_roster.gd")
 
 var level_id := 1
@@ -35,6 +37,7 @@ var route_codes: Dictionary = {}
 var camera: Camera2D
 
 var ground_layer: TileMapLayer
+var _water_surface: WATER_SURFACE
 var fog_layer: TileMapLayer
 var marker_layer: TileMapLayer
 var entities: Node2D
@@ -171,7 +174,7 @@ func _begin_wave(index: int) -> void:
 	wave_index = index
 	_begin_section(0)
 	if index > 0:
-		AudioManager.play_music("intermission")
+		AudioManager.play_music("intermission", true)
 
 
 func _begin_section(index: int) -> void:
@@ -197,7 +200,7 @@ func _start_spawning() -> void:
 		for site in neutral_sites.values():
 			if site.id == "mine":
 				site.reserve += int(GameData.rules.mine_wave_limit)
-	AudioManager.play_music("battle")
+	AudioManager.play_music("battle", true)
 	_emit_stats()
 
 
@@ -676,13 +679,21 @@ func _emit_stats() -> void:
 
 func _load_map() -> void:
 	STAGE_TILES.paint(grid, Rect2i(Vector2i.ZERO, MAP_SIZE), ground_layer, marker_layer)
+	var water_cells := ground_layer.get_used_cells_by_id(STAGE_TILES.GROUND, STAGE_TILES.WATER)
+	if not water_cells.is_empty():
+		_water_surface = WATER_SURFACE.new()
+		_water_surface.name = "WaterSurface"
+		_water_surface.z_index = 1
+		add_child(_water_surface)
+		_water_surface.configure(water_cells, MAP_SIZE, CELL_SIZE)
 	map_model.load_from_tilemap(ground_layer, MAP_SIZE)
-	for cell in marker_layer.get_used_cells():
-		match marker_layer.get_cell_atlas_coords(cell):
-			STAGE_TILES.ENTRY:
-				spawn_cells[cell] = true
-			STAGE_TILES.BLUE_GATE:
-				gate_cell = cell
+	spawn_cells.clear()
+	for cell: Vector2i in map_model.cells:
+		var tile := map_model.tile(cell)
+		if tile.spawn:
+			spawn_cells[cell] = true
+		elif tile.gate:
+			gate_cell = cell
 
 
 func _refresh_beacon(cell: Vector2i) -> void:
@@ -691,7 +702,7 @@ func _refresh_beacon(cell: Vector2i) -> void:
 	if map_model.is_occupied(cell):
 		marker_layer.erase_cell(cell)
 	else:
-		marker_layer.set_cell(cell, STAGE_TILES.FEATURE, STAGE_TILES.BEACON)
+		marker_layer.set_cell(cell, STAGE_TILES.FEATURE, STAGE_TILES.LANDMARK_FLAG)
 
 
 func _build_routes() -> void:
@@ -806,8 +817,10 @@ func _refresh_fog() -> void:
 	for y in MAP_SIZE.y:
 		for x in MAP_SIZE.x:
 			var cell := Vector2i(x, y)
-			if bool(fogged_cells.get(cell, false)):
-				fog_layer.set_cell(cell, fog_source_id, Vector2i.ZERO)
+			# Keep the entrance ground visible while units still follow the scouting rules.
+			if is_fogged(cell) and not spawn_cells.has(cell):
+				var over_water := ground_layer.get_cell_atlas_coords(cell) == STAGE_TILES.WATER
+				fog_layer.set_cell(cell, fog_source_id, WATER_FOG if over_water else Vector2i.ZERO)
 			else:
 				fog_layer.erase_cell(cell)
 	for enemy in enemies:
@@ -977,7 +990,7 @@ func _update_enemies(delta: float) -> void:
 			hp -= int(enemy.home_damage)
 			enemies.erase(enemy)
 			AudioManager.play_sfx("hurt")
-			toast_requested.emit("敌人进入蓝门，损失 %d 生命" % int(enemy.home_damage))
+			toast_requested.emit("敌人进入永昌堡，损失 %d 点耐久" % int(enemy.home_damage))
 			if hp <= 0:
 				hp = 0
 				_finish_game(false)
@@ -990,6 +1003,7 @@ func damage_enemy(enemy: Dictionary, damage: float) -> void:
 		return
 	var actual := maxf(float(GameData.rules.minimum_damage), damage - float(enemy.armor))
 	enemy.hp = float(enemy.hp) - actual
+	enemy.hit_started_msec = Time.get_ticks_msec()
 	if bool(enemy.visible):
 		effects.append({"kind": "text", "position": enemy.position + Vector2(-10, -22),
 			"text": "-%d" % roundi(actual), "remaining": 0.55, "total": 0.55})
@@ -1040,6 +1054,11 @@ func world_to_cell(world_position: Vector2) -> Vector2i:
 	return ground_layer.local_to_map(ground_layer.to_local(world_position))
 
 
+func ripple_water_at(cell: Vector2i, world_position: Vector2) -> void:
+	if _water_surface != null and ground_layer.get_cell_atlas_coords(cell) == STAGE_TILES.WATER:
+		_water_surface.ripple_at(world_position)
+
+
 func cell_center(cell: Vector2i) -> Vector2:
 	return ground_layer.to_global(ground_layer.map_to_local(cell))
 
@@ -1048,9 +1067,7 @@ func _build_render_layers() -> void:
 	ground_layer = STAGE_TILES.add_layer(self, "GroundLayer", 0, CELL_SIZE)
 	entities = _create_actor_layer("Actors", 2, false)
 
-	var image := Image.create(CELL_SIZE, CELL_SIZE, false, Image.FORMAT_RGBA8)
-	image.fill(Color("#101721aa"))
-	fog_layer = _create_single_tile_layer("FogLayer", ImageTexture.create_from_image(image), 3)
+	fog_layer = _create_fog_layer()
 	marker_layer = STAGE_TILES.add_layer(self, "StageFeatures", 4, CELL_SIZE)
 	militia_layer = _create_actor_layer("Militia", 4, true)
 
@@ -1074,17 +1091,22 @@ func _create_actor_layer(layer_name: String, z: int, militia_only: bool) -> Node
 	return layer
 
 
-func _create_single_tile_layer(layer_name: String, texture: Texture2D, z: int) -> TileMapLayer:
+func _create_fog_layer() -> TileMapLayer:
+	var tile_size := Vector2i(CELL_SIZE, CELL_SIZE)
+	var image := Image.create(CELL_SIZE * 2, CELL_SIZE, false, Image.FORMAT_RGBA8)
+	image.fill_rect(Rect2i(Vector2i.ZERO, tile_size), Color("#101721aa"))
+	image.fill_rect(Rect2i(WATER_FOG * tile_size, tile_size), Color("#11232e45"))
 	var tile_set := TileSet.new()
-	tile_set.tile_size = Vector2i(CELL_SIZE, CELL_SIZE)
+	tile_set.tile_size = tile_size
 	var source := TileSetAtlasSource.new()
-	source.texture = texture
-	source.texture_region_size = Vector2i(CELL_SIZE, CELL_SIZE)
+	source.texture = ImageTexture.create_from_image(image)
+	source.texture_region_size = tile_size
 	fog_source_id = tile_set.add_source(source)
 	source.create_tile(Vector2i.ZERO)
+	source.create_tile(WATER_FOG)
 	var layer := TileMapLayer.new()
-	layer.name = layer_name
+	layer.name = "FogLayer"
 	layer.tile_set = tile_set
-	layer.z_index = z
+	layer.z_index = 3
 	add_child(layer)
 	return layer

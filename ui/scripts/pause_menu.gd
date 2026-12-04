@@ -90,6 +90,7 @@ func _open_help() -> void:
 	_help_overlay.add_child(center)
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size = Vector2(620, 360)
+	panel.theme_type_variation = &"WoodPanel"
 	center.add_child(panel)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 18)

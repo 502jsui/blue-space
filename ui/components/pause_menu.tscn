@@ -2,6 +2,10 @@
 
 [ext_resource type="Theme" path="res://ui/themes/operations_theme.tres" id="1_rido6"]
 [ext_resource type="Script" path="res://ui/scripts/pause_menu.gd" id="2_g21ib"]
+[ext_resource type="Texture2D" path="res://resources/art/fenghuo_gpt_trial/ui/exit.png" id="3_exit"]
+[ext_resource type="Texture2D" path="res://resources/art/fenghuo_gpt_trial/ui/restart.png" id="4_restart"]
+[ext_resource type="Texture2D" path="res://resources/art/fenghuo_gpt_trial/ui/settings.png" id="5_settings"]
+[ext_resource type="Texture2D" path="res://resources/art/fenghuo_gpt_trial/ui/play.png" id="6_play"]
 
 [node name="PauseMenu" type="Control" unique_id=207091704]
 layout_mode = 3
@@ -15,15 +19,7 @@ script = ExtResource("2_g21ib")
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.02745098, 0.0627451, 0.12156863, 0.8)
-
-[node name="BackdropArt" type="TextureRect" parent="DimBackground" unique_id=506683474]
-layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 6
+color = Color(0.04, 0.037, 0.032, 0.78)
 
 [node name="Center" type="CenterContainer" parent="DimBackground" unique_id=979527467]
 layout_mode = 0
@@ -31,32 +27,19 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 
 [node name="PauseCard" type="PanelContainer" parent="DimBackground/Center" unique_id=1965744883]
-custom_minimum_size = Vector2(900, 520)
+custom_minimum_size = Vector2(800, 370)
 layout_mode = 2
+theme_type_variation = &"WoodPanel"
 
 [node name="PauseContent" type="VBoxContainer" parent="DimBackground/Center/PauseCard" unique_id=641945265]
 layout_mode = 2
 theme_override_constants/separation = 18
 alignment = 1
 
-[node name="PauseEyebrow" type="Label" parent="DimBackground/Center/PauseCard/PauseContent" unique_id=1103231534]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.71, 0.80, 0.87, 1)
-theme_override_font_sizes/font_size = 14
-text = "作战控制"
-horizontal_alignment = 1
-
 [node name="PauseTitle" type="Label" parent="DimBackground/Center/PauseCard/PauseContent" unique_id=1552562696]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "暂停"
-horizontal_alignment = 1
-
-[node name="PauseDescription" type="Label" parent="DimBackground/Center/PauseCard/PauseContent" unique_id=136752940]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.71, 0.80, 0.87, 1)
-theme_override_font_sizes/font_size = 18
-text = "战场已停止推进"
 horizontal_alignment = 1
 
 [node name="Rule" type="HSeparator" parent="DimBackground/Center/PauseCard/PauseContent" unique_id=2011022057]
@@ -73,35 +56,55 @@ theme_override_constants/separation = 14
 
 [node name="ExitButton" type="Button" parent="DimBackground/Center/PauseCard/PauseContent/PauseActions" unique_id=1813138005]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(178, 128)
+custom_minimum_size = Vector2(140, 96)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 21
 text = "退出"
+theme_override_constants/icon_max_width = 36
+icon = ExtResource("3_exit")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
 
 [node name="RestartButton" type="Button" parent="DimBackground/Center/PauseCard/PauseContent/PauseActions" unique_id=1532737558]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(178, 128)
+custom_minimum_size = Vector2(140, 96)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 21
 text = "重来"
+theme_override_constants/icon_max_width = 36
+icon = ExtResource("4_restart")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
 
 [node name="PauseSettingsButton" type="Button" parent="DimBackground/Center/PauseCard/PauseContent/PauseActions" unique_id=1442513499]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(178, 128)
+custom_minimum_size = Vector2(140, 96)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 21
 text = "设置"
+theme_override_constants/icon_max_width = 36
+icon = ExtResource("5_settings")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
 
 [node name="ContinueButton" type="Button" parent="DimBackground/Center/PauseCard/PauseContent/PauseActions" unique_id=1356877536]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(178, 128)
+custom_minimum_size = Vector2(140, 96)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 21
 text = "继续"
+theme_override_constants/icon_max_width = 36
+icon = ExtResource("6_play")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
 
 [node name="BottomSpacer" type="Control" parent="DimBackground/Center/PauseCard/PauseContent" unique_id=179293842]
 layout_mode = 2
@@ -109,7 +112,7 @@ size_flags_vertical = 3
 
 [node name="PauseHint" type="Label" parent="DimBackground/Center/PauseCard/PauseContent" unique_id=745041431]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.71, 0.80, 0.87, 1)
+theme_override_colors/font_color = Color(0.86, 0.76, 0.62, 1)
 theme_override_font_sizes/font_size = 15
 text = "ESC 继续游戏"
 horizontal_alignment = 1
